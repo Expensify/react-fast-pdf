@@ -38,6 +38,9 @@
     "peerDependencies": {
         "pdfjs-dist": "^4.x || ^5.x"
     },
+    "overrides": {
+        "websocket-driver": "0.8.3"
+    },
     "devDependencies": {
         "@babel/cli": "^7.22.9",
         "@babel/core": "^7.22.9",

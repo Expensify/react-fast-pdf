@@ -70,6 +70,9 @@
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.2.7"
   },
+  "overrides": {
+    "websocket-driver": "0.8.3"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",
