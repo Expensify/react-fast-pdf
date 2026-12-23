@@ -9,8 +9,8 @@ jobs:
         runs-on: blacksmith-2vcpu-ubuntu-2404
         steps:
             - name: Checkout code
-              # v3
-              uses: actions/checkout@ee0669bd1cc54295c223e0bb666b733df41de1c5
+              # v5.0.0
+              uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
 
             - name: Setup Node
               # v3
@@ -30,3 +30,9 @@ jobs:
 
             - name: Run TypeScript checks
               run: npm run ts
+
+            - name: Build the library and example
+              run: |
+                  npm run build
+                  npm --prefix example ci
+                  npm --prefix example run build

@@ -14,24 +14,16 @@ Awesome PDF viewer, that combines the best of others into one tool.
 
 # Local testing
 
-Actually, for testing changes locally, we need to connect `example` to the code from `src` directory (_**NPM** by default_).
+The example uses the local package and shares its PDF.js dependency so the viewer and worker use the same version. Build the library before starting the example:
 
-Update a few fields in `example` directory:
-1. `package.json`:
-```diff
--"react-fast-pdf": "^1.*"
-+"react-fast-pdf": "../src"
+```sh
+npm ci
+npm run build
+npm --prefix example ci
+npm --prefix example start
 ```
 
-2. `tsconfig.json`:
-```diff
--"rootDir": "./src"
-+"rootDir": "../"
-```
-
-3. Run `npm i` in the directory. It should update `package-lock.json`.
-
-The final result has to look like in this [commit](https://github.com/Expensify/react-fast-pdf/pull/9/commits/29334948a936def7a1ba967aa632f6f5e951a3cb).
+Rebuild the library after editing its source.
 
 # Deploying
 

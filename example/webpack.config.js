@@ -7,9 +7,9 @@ const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 const pdfjsPkgUrl = import.meta.resolve('pdfjs-dist/package.json');
-const pdfjsPkgPath = fileURLToPath(pdfjsPkgUrl);
+const pdfjsDir = path.dirname(fileURLToPath(pdfjsPkgUrl));
 
-const cMapsDir = path.join(path.dirname(pdfjsPkgPath), 'cmaps');
+const cMapsDir = path.join(pdfjsDir, 'cmaps');
 
 export default {
     entry: path.join(dirname, 'src', 'index.js'),
@@ -21,6 +21,8 @@ export default {
         modules: [path.join(dirname, 'src'), 'node_modules'],
         alias: {
             react: path.join(dirname, 'node_modules', 'react'),
+            // The example configures GlobalWorkerOptions on the same PDF.js instance the viewer uses.
+            'pdfjs-dist': pdfjsDir,
         },
         extensions: ['.tsx', '.ts', '.js'],
     },
@@ -42,7 +44,12 @@ export default {
             {
                 test: /\.(ts|tsx)$/,
                 exclude: /node_modules/,
-                use: 'ts-loader',
+                use: {
+                    loader: 'babel-loader',
+                    options: {
+                        presets: ['@babel/preset-env', '@babel/preset-react', '@babel/preset-typescript'],
+                    },
+                },
             },
             {
                 test: /\.css$/,

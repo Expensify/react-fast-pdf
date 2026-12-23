@@ -10,9 +10,9 @@
     ],
     "scripts": {
         "start": "webpack-dev-server --mode=development --open --hot",
-        "build": "webpack --mode=production",
+        "build": "npm run ts && webpack --mode=production",
         "lint": "eslint src --fix",
-        "ts": "tsc --noEmit",
+        "ts": "tsrs --noEmit",
         "prettier": "prettier --write .",
         "prettier-watch": "onchange \"**/*.js\" -- prettier --write --ignore-unknown {{changed}}",
         "test": "echo \"Error: no test specified\" && exit 1"
@@ -31,12 +31,10 @@
     },
     "homepage": "https://github.com/Expensify/react-fast-pdf#readme",
     "dependencies": {
+        "pdfjs-dist": "5.4.296",
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
-        "react-fast-pdf": "^1.0.23"
-    },
-    "peerDependencies": {
-        "pdfjs-dist": "^4.x || ^5.x"
+        "react-fast-pdf": "file:.."
     },
     "overrides": {
         "websocket-driver": "0.8.3"
@@ -66,7 +64,7 @@
         "onchange": "^7.1.0",
         "prettier": "^3.0.0",
         "style-loader": "^3.3.3",
-        "ts-loader": "^9.4.4",
+        "tsrs": "7.1.0",
         "typescript": "^5.1.6",
         "webpack": "^5.104.1",
         "webpack-cli": "^5.1.4",
