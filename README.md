@@ -14,7 +14,7 @@ Awesome PDF viewer, that combines the best of others into one tool.
 
 # Local testing
 
-The example uses the local package. Build the library before starting the example:
+The example uses the local package and shares its PDF.js dependency so the viewer and worker use the same version. Build the library before starting the example:
 
 ```sh
 npm ci

@@ -35,9 +35,6 @@
         "react-dom": "^18.2.0",
         "react-fast-pdf": "file:.."
     },
-    "peerDependencies": {
-        "pdfjs-dist": "^4.x || ^5.x"
-    },
     "overrides": {
         "websocket-driver": "0.8.3"
     },

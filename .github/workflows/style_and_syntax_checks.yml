@@ -30,3 +30,9 @@ jobs:
 
             - name: Run TypeScript checks
               run: npm run ts
+
+            - name: Build the library and example
+              run: |
+                  npm run build
+                  npm --prefix example ci
+                  npm --prefix example run build
