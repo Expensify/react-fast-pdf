@@ -1,6 +1,5 @@
 import path from 'path';
 import {fileURLToPath} from 'url';
-import HtmlWebpackPlugin from 'html-webpack-plugin';
 import CopyWebpackPlugin from 'copy-webpack-plugin';
 
 const filename = fileURLToPath(import.meta.url);
@@ -65,11 +64,12 @@ export default {
         ],
     },
     plugins: [
-        new HtmlWebpackPlugin({
-            template: path.join(dirname, 'public', 'index.html'),
-        }),
         new CopyWebpackPlugin({
             patterns: [
+                {
+                    from: path.join(dirname, 'public', 'index.html'),
+                    to: 'index.html',
+                },
                 {
                     from: cMapsDir,
                     to: 'cmaps/',
